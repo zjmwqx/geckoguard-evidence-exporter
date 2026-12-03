@@ -1,0 +1,35 @@
+{
+  "structuredContent": {
+    "pilotSynthetic": true,
+    "mode": "SNAPSHOT",
+    "verdict": "BLOCK",
+    "riskScore": 70,
+    "quoteDeviationBps": -50,
+    "liquidityImpactPct": null,
+    "recommendedMaxSafeTradeUsd": 0,
+    "tradeSizeUsd": 200,
+    "topPoolLiquidityUsd": null,
+    "inputPriceUsd": 20,
+    "outputPriceUsd": 1,
+    "expectedAmountOut": 200,
+    "poolAgeHours": null,
+    "volume24hUsd": null,
+    "topHolderConcentrationPct": null,
+    "rwaIssuerExemption": null,
+    "triggeredRules": [
+      {"code":"LIQUIDITY_IMPACT_UNAVAILABLE","severity":"BLOCK","message":"Synthetic scenario: liquidity unavailable.","citationIds":["calc_3"]}
+    ],
+    "grounding": {
+      "expectedAmountOut": ["req_1","cg_1","calc_1"],
+      "quoteDeviationBps": ["req_1","cg_1","calc_1","calc_2"],
+      "liquidityImpactPct": ["req_1","calc_3"]
+    },
+    "citations": {
+      "req_1": {"id":"req_1","source":"GeckoGuard Request","endpoint":"geckoguard://request/check-swap","fetchedAt":"2026-01-01T12:05:00.000Z","mode":"SNAPSHOT","jsonPath":"$","rawExcerpt":{"inputMint":"SOL","outputMint":"USDC","amountIn":10,"quotedAmountOut":201}},
+      "cg_1": {"id":"cg_1","source":"CoinGecko API","endpoint":"https://example.invalid/synthetic-market","fetchedAt":"2026-01-01T12:04:00.000Z","mode":"SNAPSHOT","jsonPath":"$.sample","rawExcerpt":"Synthetic values, no provider request."},
+      "calc_1": {"id":"calc_1","source":"GeckoGuard Calculation","endpoint":"geckoguard://calculations/swap","fetchedAt":"2026-01-01T12:05:01.000Z","mode":"SNAPSHOT","jsonPath":"$.value","rawExcerpt":{"field":"expectedAmountOut","value":200}},
+      "calc_2": {"id":"calc_2","source":"GeckoGuard Calculation","endpoint":"geckoguard://calculations/swap","fetchedAt":"2026-01-01T12:05:01.000Z","mode":"SNAPSHOT","jsonPath":"$.value","rawExcerpt":{"field":"quoteDeviationBps","value":-50}},
+      "calc_3": {"id":"calc_3","source":"GeckoGuard Calculation","endpoint":"geckoguard://calculations/swap","fetchedAt":"2026-01-01T12:05:01.000Z","mode":"SNAPSHOT","jsonPath":"$.value","rawExcerpt":{"field":"liquidityImpactPct","value":null}}
+    }
+  }
+}
